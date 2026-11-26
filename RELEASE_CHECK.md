@@ -221,3 +221,21 @@
 按公众号导出的发表日期和标题，对照作者的知识库与 PDF 原稿，补入 9 月 7 日的 Codex 生图教程（24 处配图）、10 月 2 日的提示词文章（11 处配图）和 10 月 5 日的 Claude Code 安装教程（17 处配图）。生图教程采用 9 月版标题与配图；Claude Code 教程有 3 处复用博客已有的相同原图。阅读报表未附文章网址。
 
 在隔离副本中运行 `npm ci` 和 `npm run seo:check`，51 篇正式文章全部通过，0 个警告。另核对这三篇的规范网址、首页、RSS、sitemap 和 52 处正文图片，逐项检查了图片顺序、替代文本、可解码性和文件内容。本轮本地验收无未通过项。
+
+## 2026-11-26 近期知识库文章补录
+
+对照导出包内的 106 份 Markdown、博客原有的 51 篇文章和公众号发表记录。按作者选择，本轮只发布近期新稿。比对正文时区分了索引、同稿异名、仅有开头的短稿和旧版教程。新版注册指南由知识库首页指向，正文和配图来自对应的独立导出包。GPT Image 2.6 实测按公众号首发日归入本轮。
+
+| 博客日期 | 文章 | 正文配图 |
+| --- | --- | ---: |
+| 11 月 26 日 | [ChatGPT 的记忆怎么迁移到 WorkBuddy？](https://www.laoliu.me/chatgpt-memory-to-workbuddy/) | 11 |
+| 11 月 26 日 | [AI 时代，工作可以在云端，记忆必须在本地](https://www.laoliu.me/ai-memory-stays-local/) | 6 |
+| 11 月 25 日 | [ChatGPT 注册及使用教程（2026 最新版）](https://www.laoliu.me/chatgpt-registration-guide-2026/) | 19 |
+| 11 月 23 日 | [GPT-6.2 的 Codex 指令模板](https://www.laoliu.me/gpt-6-2-codex-prompt-rules/) | 9 |
+| 11 月 18 日 | [从 0 到 1 用 ChatGPT 辅助开题报告](https://www.laoliu.me/chatgpt-thesis-proposal/) | 32 |
+| 11 月 12 日 | [用 ChatGPT 做表情包并投稿微信](https://www.laoliu.me/chatgpt-wechat-stickers/) | 24 |
+| 11 月 11 日 | [GPT Image 2.6 生图实测](https://www.laoliu.me/gpt-image-2-6-review/) | 12 |
+
+五篇沿用核实的公众号发表日期并链接对应原文。两篇记忆文章使用博客上线日，作者确认《AI 时代，工作可以在云端，记忆必须在本地》可先在博客发布。表情包和 WorkBuddy 两篇的 35 处配图逐一与公开知识库的原图标识对应。注册教程保留 19 张操作图，裁切或遮挡账号和验证信息，省去含私人资料的界面、重复截图和销售页。手机号验证一节改成使用本人号码的流程。其他配图中意外出现的账号信息、私有会话等也已局部遮挡。
+
+在项目内隔离副本运行 `npm ci`、`npm test`、`npm run test:fixture` 和 `npm run seo:check`。发布夹具 16 项通过，SEO 构建检查 0 个警告。首页与 RSS 均包含 58 篇，站点地图共 62 个规范网址。逐篇比对标题、日期、原文链接及 113 张正文配图的顺序和文件内容。Chrome 在 390px、1440px 两种宽度实际解码所有配图，检查章节锚点和横向溢出，14 组页面检查全部通过。
