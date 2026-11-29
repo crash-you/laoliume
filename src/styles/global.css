@@ -153,10 +153,14 @@ a {
   color: var(--accent);
 }
 
-.guide-link {
-  display: block;
-  width: fit-content;
+.topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
   margin-top: 20px;
+}
+
+.guide-link {
   font-size: 14px;
   color: var(--text-soft);
   text-decoration: underline;

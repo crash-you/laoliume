@@ -14,6 +14,7 @@ import {
 } from '../lib/posts';
 import { postPath, canonicalPostUrl, absoluteUrl } from '../lib/url';
 import { officeArticleSlugs, officeTopicName, officeTopicPath } from '../lib/ai-office';
+import { googleTopic } from '../lib/topics.mjs';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -34,6 +35,9 @@ const sections = headings.filter((heading) => heading.depth === sectionDepth && 
 const showContents = sections.length >= 3;
 
 const slug = postSlug(post);
+const topic = post.data.topic === googleTopic.id
+  ? googleTopic
+  : officeArticleSlugs.has(slug) && { name: officeTopicName, path: officeTopicPath };
 const url = canonicalPostUrl(slug);
 const description = post.data.seoDescription || post.data.description || post.data.title;
 const hasUpdate = post.data.updated && !isSameDay(post.data.date, post.data.updated);
@@ -100,11 +104,11 @@ const year = new Date().getFullYear();
 
     <main class="article-main">
       <div class="article-topbar">
-        {officeArticleSlugs.has(slug) ? (
+        {topic ? (
           <nav class="office-crumb" aria-label="面包屑">
             <a href="/">首页</a>
             <span aria-hidden="true">/</span>
-            <a href={officeTopicPath}>{officeTopicName}</a>
+            <a href={topic.path}>{topic.name}</a>
           </nav>
         ) : <a class="back-home" href="/">佬刘首页</a>}
         <a class="x-link" href={SITE_CONFIG.xUrl} target="_blank" rel="noopener noreferrer">

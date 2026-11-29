@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPublishedPosts, postSlug } from '../../lib/posts';
+import { googleTopic } from '../../lib/topics.mjs';
+import { absoluteUrl, postPath } from '../../lib/url';
+import { SITE_CONFIG } from '../../site.config';
+
+const posts = (await getPublishedPosts()).filter((post) => post.data.topic === googleTopic.id);
+const description = '佬刘整理的谷歌使用教程，通过图解了解 Gmail 登录、两步验证和身份验证器的用法。';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: googleTopic.name,
+  url: absoluteUrl(googleTopic.path),
+  inLanguage: 'zh-CN',
+  description,
+  hasPart: posts.map((post) => ({ '@id': absoluteUrl(postPath(postSlug(post))) + '#article' })),
+};
+---
+
+<BaseLayout title={googleTopic.name + ' - ' + SITE_CONFIG.name} description={description} canonicalPath={googleTopic.path} jsonLd={jsonLd}>
+  <main class="topic-index">
+    <a class="guide-link" href="/">佬刘首页</a>
+    <h1 class="article-title">{googleTopic.name}</h1>
+    {posts.map((post) => (
+      <article class="post-item">
+        <h2 class="post-title"><a href={postPath(postSlug(post))}>{post.data.title}</a></h2>
+        <p class="post-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></p>
+        {post.data.description && <p class="post-excerpt">{post.data.description}</p>}
+      </article>
+    ))}
+  </main>
+</BaseLayout>
+
+<style>
+  .topic-index {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 64px) clamp(20px, 4vw, 32px);
+  }
+  .article-title { margin: 18px 0 0; }
+</style>

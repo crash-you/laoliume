@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { googleTopic } from './lib/topics.mjs';
 
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
@@ -26,6 +27,7 @@ const posts = defineCollection({
     updated: z.coerce.date().optional(),
     /** 自定义 URL slug，可选；不填则用文件名 */
     slug: z.string().optional(),
+    topic: z.literal(googleTopic.id).optional(),
     /** 微信公众号原文链接，可选；填了才会在文章末尾显示「查看微信原文」；不参与 canonical */
     wechat_url: z.string().optional(),
     /** false 时构建期不生成页面、不进 sitemap / RSS */
