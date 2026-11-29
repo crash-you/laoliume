@@ -10,7 +10,7 @@ published: true
 
 登录谷歌账号时，如果电脑左边写着「验证您的信息后才能继续」，右边显示一个二维码，先把这个标签页留着。接下来的操作在手机上，完成后还要回到这台电脑。
 
-[![Google 登录验证页，右侧是需要用手机扫描的二维码，右下角有「试试其他方式」。图中账号和二维码已遮挡](/images/google-sign-in-qr-verification/verification-prompt.png)](/images/google-sign-in-qr-verification/verification-prompt.png "放大查看验证界面")
+[![Google 登录验证页，右侧是需要用手机扫描的二维码，右下角有「试试其他方式」](/images/google-sign-in-qr-verification/verification-prompt.jpg)](/images/google-sign-in-qr-verification/verification-prompt.jpg "放大查看验证界面")
 
 ## 手机怎么扫，扫完回哪里？
 
@@ -26,11 +26,12 @@ published: true
 
 ## 视频里这两个页面分别在做什么？
 
-下面是原视频中的两个画面，共 9 秒，配有中文字幕。前半段提示用手机扫码。后半段显示短信验证选项，越南语按钮 **Gửi** 意思是「发送」。原片停在请求验证码这一步，是否提供短信选项，以你自己的页面为准。
+下面是原视频中的两个画面，共 9 秒，保留了原片的越南语界面。前半段提示用手机扫码。后半段显示短信验证选项，越南语按钮 **Gửi** 意思是「发送」。原片停在请求验证码这一步，是否提供短信选项，以你自己的页面为准。
 
-<video controls playsinline preload="metadata" width="840" height="676" style="display:block;width:100%;height:auto" poster="/images/google-sign-in-qr-verification/video-poster.jpg" aria-label="9 秒无声节选，展示 Google 扫码提示和短信验证选项">
+<video controls playsinline preload="metadata" width="840" height="600" style="display:block;width:100%;height:auto" poster="/images/google-sign-in-qr-verification/video-poster.jpg" aria-label="9 秒无声节选，展示 Google 扫码提示和短信验证选项">
+  <source src="/images/google-sign-in-qr-verification/verification.m3u8" type="application/vnd.apple.mpegurl">
   <source src="/images/google-sign-in-qr-verification/verification-excerpt.mp4" type="video/mp4">
   <a href="/images/google-sign-in-qr-verification/verification-excerpt.mp4">打开视频节选</a>
 </video>
 
-截图和视频节选来自「登录教程」于 2026 年 10 月 30 日发布的《谷歌登录出现扫码解决办法》。图中的邮箱、验证链接、二维码和号码尾号已遮挡。
+截图和视频节选来自「登录教程」于 2026 年 10 月 30 日发布的《谷歌登录出现扫码解决办法》。
